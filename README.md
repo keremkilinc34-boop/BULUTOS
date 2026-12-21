@@ -1,3 +1,4 @@
+![Uploading Ekran Görüntüsü_20261221_203850-Photoroom.png…]()
 # WEBTOP
 
 WEBTOP is a single-file Bash installer and management tool for [LinuxServer Webtop](https://github.com/linuxserver/docker-webtop). It installs a browser-accessible Linux desktop on the current computer or deploys one to a remote Linux server over SSH.
