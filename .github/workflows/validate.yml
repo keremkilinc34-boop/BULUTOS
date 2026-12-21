@@ -16,9 +16,9 @@ jobs:
       - name: Install ShellCheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: Check NIMBORA Bash syntax
-        run: bash -n nimbora.sh && bash -n webtop.sh
+        run: bash -n nimbora.sh
       - name: Run ShellCheck
-        run: shellcheck -x -S error nimbora.sh webtop.sh
+        run: shellcheck -x -S error nimbora.sh
       - name: Check version output
         run: bash nimbora.sh --version
       - name: Check help output
