@@ -11,7 +11,7 @@ NIMBORA is a Bash-based installer and manager for a browser-accessible Linux des
 - Local deployment with Docker or Podman.
 - Remote deployment over OpenSSH.
 - Webtop image choices: Ubuntu XFCE, Ubuntu KDE, Debian XFCE, Fedora XFCE, Arch XFCE, and Alpine XFCE.
-- Persistent desktop configuration under `~/.local/share/nimbora/config` (or `$XDG_DATA_HOME/nimbora/config`).
+- Persistent desktop configuration under `~/.local/share/nimbora/config` (or the path set with `NIMBORA_DATA_DIR`).
 - Local container status, logs, start, stop, restart, and removal.
 - Basic environment and container-engine diagnostics.
 - Remote service binds to server loopback; use an SSH tunnel instead of exposing the desktop port publicly.
