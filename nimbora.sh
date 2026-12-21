@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# NIMBORA 1.0.0 - single-file Linux desktop deployer
+# NIMBORA 1.1.0 - single-file Linux desktop deployer
 set -Eeuo pipefail
 IFS=$'\n\t'
-APP=NIMBORA VERSION=1.0.0 NAME=nimbora-desktop
+APP=NIMBORA VERSION=1.1.0 NAME=nimbora-desktop
 BLUE='\033[38;5;75m' WHITE='\033[97m' DIM='\033[2m' RESET='\033[0m'
 DATA="${NIMBORA_DATA_DIR:-$HOME/.local/share/nimbora}"
 say(){ printf '%b\n' "$*" >&2; }
@@ -27,7 +27,7 @@ menu(){
     done
     say "\n${DIM}↑/↓ to navigate · Enter to select · Number keys supported${RESET}"
     IFS= read -rsn1 k || return 1
-    if [[ $k == $'\e' ]]; then read -rsn2 -t .15 k || true; case $k in '[A') ((n=(n+${#a[@]}-1)%${#a[@]}));; '[B') ((n=(n+1)%${#a[@]}));; esac
+    if [[ $k == $'\e' ]]; then read -rsn2 -t .15 k || true; case $k in '[A') n=$(( (n+${#a[@]}-1)%${#a[@]} ));; '[B') n=$(( (n+1)%${#a[@]} ));; esac
     elif [[ -z $k ]]; then printf '%s' "$n"; return
     elif [[ $k =~ ^[1-9]$ ]] && ((k<=${#a[@]})); then printf '%s' "$((k-1))"; return
     fi
@@ -49,12 +49,17 @@ local_install(){
   "$ENGINE" info >/dev/null 2>&1 || { say "[FAIL] $ENGINE is not running or current user lacks permission."; pause; return 1; }
   profile
   read -r -p 'Desktop username [nimbora]: ' user; user=${user:-nimbora}
+  [[ $user =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || { say '[FAIL] Username must be 1-32 lowercase letters, digits, underscore or hyphen.'; pause; return 1; }
   read -r -s -p 'Desktop password (12+ characters): ' pass; printf '\n'
   ((${#pass}>=12)) || { say '[FAIL] Password must be at least 12 characters.'; pause; return 1; }
   read -r -p 'Local HTTPS port [3001]: ' port; port=${port:-3001}
   [[ $port =~ ^[0-9]+$ ]] && ((port>=1024 && port<=65535)) || { say '[FAIL] Invalid port.'; pause; return 1; }
   mkdir -p "$DATA/config"; chmod 700 "$DATA" "$DATA/config"
-  "$ENGINE" rm -f "$NAME" >/dev/null 2>&1 || true
+  if "$ENGINE" container inspect "$NAME" >/dev/null 2>&1; then
+    read -r -p 'Replace existing container? Persistent config is kept. [y/N] ' answer
+    [[ $answer == y || $answer == Y ]] || { unset pass; return 0; }
+    "$ENGINE" rm -f "$NAME" >/dev/null
+  fi
   "$ENGINE" pull "$IMAGE"
   "$ENGINE" run -d --name "$NAME" --restart unless-stopped -p "127.0.0.1:$port:3001" \
     -e "PUID=$(id -u)" -e "PGID=$(id -g)" -e "TZ=${TZ:-UTC}" -e "CUSTOM_USER=$user" -e "PASSWORD=$pass" \
@@ -68,14 +73,17 @@ remote_install(){
   needssh=$(command -v ssh) || { say '[FAIL] OpenSSH client is required.'; return 1; }
   read -r -p 'Server IP or hostname: ' host
   read -r -p 'SSH username: ' account
+  [[ $user =~ ^[a-zA-Z0-9._-]+$ ]] || { say '[FAIL] Invalid SSH username.'; return 1; }
   read -r -p 'SSH port [22]: ' sport; sport=${sport:-22}
   runtime || return 0; engine=$ENGINE
   profile; image=$IMAGE
   read -r -p 'Desktop username [nimbora]: ' user; user=${user:-nimbora}
+  [[ $user =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || { say '[FAIL] Invalid desktop username.'; return 1; }
   read -r -p 'Remote HTTPS port [3001]: ' port; port=${port:-3001}
   [[ $port =~ ^[0-9]+$ ]] && ((port>=1024 && port<=65535)) || { say '[FAIL] Invalid port.'; return 1; }
   say '[INFO] SSH will prompt for its password/key; remote sudo may prompt separately.'
-  ssh -t -p "$sport" "$account@$host" "bash -s -- '$engine' '$image' '$user' '$port'" <<'REMOTE'
+  printf -v remote_args '%q ' "$engine" "$image" "$user" "$port"
+  ssh -t -p "$sport" "$account@$host" "bash -s -- $remote_args" <<'REMOTE'
 set -Eeuo pipefail
 engine=$1 image=$2 user=$3 port=$4
 read -r -s -p 'Web desktop password (12+ characters): ' pass </dev/tty; printf '\n' >/dev/tty
@@ -86,11 +94,11 @@ $SUDO "$engine" info >/dev/null
 $SUDO mkdir -p /opt/nimbora/config; $SUDO chmod 700 /opt/nimbora /opt/nimbora/config
 $SUDO "$engine" rm -f nimbora-desktop >/dev/null 2>&1 || true
 $SUDO "$engine" pull "$image"
-$SUDO "$engine" run -d --name nimbora-desktop --restart unless-stopped -p "0.0.0.0:$port:3001" \
+$SUDO "$engine" run -d --name nimbora-desktop --restart unless-stopped -p "127.0.0.1:$port:3001" \
   -e PUID=1000 -e PGID=1000 -e TZ=UTC -e "CUSTOM_USER=$user" -e "PASSWORD=$pass" \
   -v /opt/nimbora/config:/config --shm-size=1gb "$image"
 unset pass
-echo "[ OK ] NIMBORA installed. Open https://SERVER-IP:$port"
+echo "[ OK ] NIMBORA installed on loopback. From your computer, run: ssh -N -L $port:127.0.0.1:$port -p SSH_PORT SSH_USER@SERVER"; echo "Then open https://localhost:$port"
 REMOTE
   pause
 }
