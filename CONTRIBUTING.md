@@ -1,28 +1,29 @@
 # Contributing
 
-Thanks for considering a contribution to NIMBORA.
+Thanks for considering a contribution to WEBTOP.
 
 ## Project principles
 
-- Keep the primary installer in `nimbora.sh` unless a change is agreed first.
-- Keep the application Bash-based; do not add Python, Paramiko, or `sshpass` as runtime requirements.
+- Keep webtop.sh as the canonical single-file installer unless a change is agreed first.
+- Keep the installer Bash-based; do not add Python, Paramiko, or sshpass as runtime requirements.
 - Do not claim a feature works unless its behavior has been implemented and tested.
-- Preserve existing user configuration when replacing or removing a container.
-- Prefer loopback-only network bindings and secure defaults.
-- Never include credentials, SSH keys, password files, or personal server data.
+- Preserve existing user configuration when replacing or updating a container.
+- Keep local deployments loopback-bound by default and document remote network exposure clearly.
+- Never include credentials, SSH keys, password files, backups, or personal server data.
 
 ## Before submitting
 
 Run the following checks:
 
-```bash
-bash -n nimbora.sh
-./nimbora.sh --version
-./nimbora.sh --help
-```
+~~~
+bash -n webtop.sh
+shellcheck -x -S error webtop.sh
+bash webtop.sh --version
+bash webtop.sh --help
+~~~
 
-Describe the tests you actually performed. Clearly distinguish syntax/CLI checks from a live Docker or Podman deployment.
+Describe the tests actually performed. Clearly distinguish syntax and CLI checks from a live Docker or Podman deployment.
 
 ## Pull requests
 
-Keep changes focused, explain user-visible behavior, and update `README.md`, `INSTALLING.md`, `SECURITY.md`, and `CHANGELOG.md` when relevant. Confirm that any selected image tag exists in the upstream LinuxServer Webtop documentation.
+Keep changes focused, explain user-visible behavior, and update README.md, INSTALLING.md, SECURITY.md, and CHANGELOG.md when relevant. Verify selected image tags against the upstream LinuxServer Webtop documentation.

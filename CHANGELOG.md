@@ -1,18 +1,16 @@
 # Changelog
 
-## 1.1.0
+## WEBTOP 4.1.2
 
-- Fixed arrow-key menu navigation under Bash strict mode.
-- Added input validation for desktop usernames and SSH arguments.
-- Safely shell-escaped remote deployment arguments.
-- Changed remote Webtop binding to server loopback; documented SSH-tunnel access.
-- Added confirmation before replacing an existing container.
-- Updated project documentation to match implemented features and current security limitations.
+This repository now uses the maintainer-provided webtop(1).sh source as its canonical WEBTOP 4.1.2 baseline.
 
-## 1.0.0
+The 4.1.2 source includes:
 
-- Introduced the NIMBORA name and blue-and-white terminal banner.
-- Added keyboard-driven navigation.
-- Added local Docker/Podman deployment and remote SSH deployment.
-- Added selectable LinuxServer Webtop image profiles.
-- Added basic local container management and diagnostics.
+- Single-file Bash installer with local GUI deployment and remote SSH deployment.
+- Docker and Podman selection, package installation support, and container lifecycle management.
+- Selectable LinuxServer Webtop distributions, desktop environments, appearance presets, and shared-memory profiles.
+- Host resource preflight, persistent configuration, and restricted-permission password file handling.
+- Configuration backup, diagnostics, image update, and rollback handling.
+- Local loopback binding and explicit remote firewall prompts.
+
+See README.md and INSTALLING.md for the behavior and limitations represented by this source version.

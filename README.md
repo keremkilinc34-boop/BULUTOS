@@ -1,87 +1,113 @@
-# NIMBORA
+# WEBTOP
 
-NIMBORA is a Bash-based installer and manager for a browser-accessible Linux desktop powered by [LinuxServer Webtop](https://github.com/linuxserver/docker-webtop). It can run on the current Linux computer or deploy to another Linux server over SSH.
+WEBTOP is a single-file Bash installer and management tool for [LinuxServer Webtop](https://github.com/linuxserver/docker-webtop). It installs a browser-accessible Linux desktop on the current computer or deploys one to a remote Linux server over SSH.
 
-> NIMBORA runs a Linux desktop in a container. It does not install Windows or macOS. Desktop themes and application layouts do not change the underlying operating system.
+**Current source version: 4.1.2**
 
-## Current release: 1.1.0
+> WEBTOP runs a Linux desktop in a container. The Windows-inspired and macOS-inspired options are KDE appearance presets; they do not install or run the Windows or macOS operating systems.
 
-- Single-file Bash application with a large blue-and-white terminal logo.
-- Keyboard menu with Up/Down arrows, Enter, and number-key selection.
-- Local deployment with Docker or Podman.
-- Remote deployment over OpenSSH.
-- Webtop image choices: Ubuntu XFCE, Ubuntu KDE, Debian XFCE, Fedora XFCE, Arch XFCE, and Alpine XFCE.
-- Persistent desktop configuration under `~/.local/share/nimbora/config` (or the path set with `NIMBORA_DATA_DIR`).
-- Local container status, logs, start, stop, restart, and removal.
-- Basic environment and container-engine diagnostics.
-- Remote service binds to server loopback; use an SSH tunnel instead of exposing the desktop port publicly.
+## Features in 4.1.2
+
+- Local installation on Debian, Fedora, Arch Linux, and supported close derivatives.
+- Remote deployment to a Linux server over OpenSSH.
+- Docker Engine or Podman, with package installation support through apt, dnf, yum, pacman, zypper, and apk when needed.
+- LinuxServer Webtop images for Debian, Ubuntu, Fedora, Arch Linux, and Alpine.
+- Desktop choices: KDE Plasma, XFCE, MATE, i3, and LXQt when Ubuntu is selected.
+- Windows-inspired and macOS-inspired KDE appearance presets.
+- Shared-memory options of 768 MB, 1 GB, or 2 GB.
+- Large blue-to-white terminal logo and keyboard-friendly menus.
+- Password stored in a host-side file with restrictive permissions and mounted read-only into the container.
+- Local browser launch and HTTPS access.
+- Container status, logs, start, stop, restart, and removal.
+- Configuration backups, diagnostics, and image updates with a backup and rollback path.
+- Podman systemd service integration.
 
 ## Requirements
 
-- Linux host with Bash, internet access, and Docker or Podman already installed and running.
-- Your account must be permitted to use the selected container engine.
-- Remote mode additionally requires the OpenSSH client, SSH access to a Linux server, and Docker or Podman already installed on that server. The remote SSH account needs root or sudo access.
+For local installation:
 
-NIMBORA does not install or configure Docker/Podman, open firewall ports, configure a reverse proxy, or install packages on the host.
+- Bash on a supported Linux host.
+- Internet access to download container images and, when needed, packages.
+- sudo privileges for system and container setup.
+- A supported container engine (WEBTOP can install Docker or Podman through a detected supported package manager).
+
+For remote deployment:
+
+- OpenSSH client and scp on the computer running WEBTOP.
+- SSH access to a Linux server with a root account or sudo.
+- Internet access and a supported package manager on the server if the selected container engine needs to be installed.
+
+The script does not require Python, Paramiko, sshpass, KVM, or separate shell modules.
 
 ## Quick start
 
-```bash
+~~~
 git clone https://github.com/keremkilinc34-boop/webtop.git
 cd webtop
-chmod +x nimbora.sh
-./nimbora.sh
-```
+chmod +x webtop.sh
+./webtop.sh
+~~~
 
-Use the arrow keys and Enter to choose an action. Local mode normally opens `https://localhost:3001`.
+Choose **Install on this computer** or **Deploy to another server** from the main menu. The default HTTPS port is 3001.
 
-CLI options:
+CLI checks:
 
-```bash
-./nimbora.sh --help
-./nimbora.sh --version
-```
+~~~
+bash webtop.sh --version
+bash webtop.sh --help
+~~~
 
-## Remote access with SSH
+## Desktop and image options
 
-Remote deployment binds Webtop to `127.0.0.1` on the server. From your own computer, create a tunnel (replace the placeholders and port with the values you selected):
+Choose a base image (Debian, Ubuntu, Fedora, Arch Linux, or Alpine), then choose a desktop workflow. The preset options are Windows-inspired KDE, macOS-inspired KDE, modern XFCE, classic MATE, or keyboard-driven i3. Manual desktop selection is also available; LXQt is offered for Ubuntu.
 
-```bash
-ssh -N -L 3001:127.0.0.1:3001 -p 22 YOUR_SSH_USER@YOUR_SERVER
-```
+These options configure a Linux desktop appearance and environment only. WEBTOP does not install Windows or macOS.
 
-Then open `https://localhost:3001` in your browser. Keep the SSH tunnel running while using the desktop.
+## Data locations
 
-## Data and container management
+By default, WEBTOP stores data under:
 
-- Local persistent configuration: `~/.local/share/nimbora/config`.
-- Remote persistent configuration: `/opt/nimbora/config`.
-- Removing the container does not delete these configuration directories.
-- Replacing an existing NIMBORA container requires confirmation.
+- /opt/webtop/config — persistent desktop configuration and user files.
+- /opt/webtop/secrets/webtop-password — host-side password secret, with restrictive permissions.
+- /opt/webtop/webtop.conf — installer configuration.
+- /opt/webtop/backups — configuration backup archives.
 
-Back up the configuration directory before making major changes. The installer does not currently provide automated backup, restore, or image-update workflows.
+Set WEBTOP_DATA_DIR before local installation to choose a different data root. For remote deployment, set WEBTOP_REMOTE_BASE in the environment of the WEBTOP process.
+
+Removing the container does not remove the persistent configuration or password files. Backups contain personal desktop data and must be protected.
+
+## Network behavior
+
+- **Local installation:** binds the container port to 127.0.0.1, so the desktop is available only from the local computer by default.
+- **Remote deployment:** binds to 0.0.0.0. The installer asks whether to add a UFW or firewalld allow rule, and the server/provider firewall may also need configuration.
+
+Do not expose the remote desktop directly to the public Internet. Prefer a VPN or an authenticated reverse proxy with valid TLS and strict access controls. The upstream image may use a self-signed HTTPS certificate.
+
+## Manage and update
+
+Run ./webtop.sh again and choose the local or remote management menu. Available actions include status, recent logs, restart, stop, start, configuration backup, diagnostics, image update, and container removal.
+
+The update action downloads the selected image, creates a configuration backup, stages the existing container, checks the new container, and attempts to restore the previous container if the update does not become ready.
 
 ## Security notes
 
-Webtop provides desktop and terminal access. Do not publish it directly to the public Internet. Prefer a VPN or a carefully configured reverse proxy with strong authentication and valid TLS. The upstream Webtop image accepts its login password as a container environment variable; users with sufficient host/container-engine privileges may be able to inspect container configuration. The default HTTPS certificate may be self-signed.
+Webtop includes a desktop terminal with elevated privileges inside the container. Treat access to the desktop as privileged. Docker/Podman administrators on the host also have broad control over containers and their mounted data.
 
-Use a unique, strong password. Keep the host and container image updated, and do not commit credentials, SSH keys, tokens, or configuration data.
+The password file is stored on the host with restrictive permissions and mounted read-only into the container. This is not an encrypted secret vault: host root and users with sufficient container-engine privileges must be treated as trusted administrators. Use a unique password and protect the data directory.
 
-## Checks
+Never commit passwords, SSH keys, secret files, backups, or personal configuration to Git.
 
-```bash
-bash -n nimbora.sh
-./nimbora.sh --version
-./nimbora.sh --help
-```
+## Validation
 
-These checks do not prove that a live Docker/Podman deployment works on every distribution. Test on a disposable machine or server before relying on it.
+The repository's GitHub Actions workflow checks Bash syntax, ShellCheck errors, --version output, and --help output.
 
-## Upstream
+These automated checks do not replace a live Docker/Podman deployment test. Live deployment depends on the host distribution, container engine, image availability, and network environment.
+
+## Upstream project
 
 - [LinuxServer Webtop documentation](https://docs.linuxserver.io/images/docker-webtop/)
 - [LinuxServer Webtop source](https://github.com/linuxserver/docker-webtop)
 
 ## License
 
-NIMBORA project files are licensed under MIT. LinuxServer Webtop and other third-party components retain their own licenses.
+The WEBTOP installer and repository documentation are licensed under the MIT License. LinuxServer Webtop and other third-party components retain their own licenses.

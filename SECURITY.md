@@ -2,20 +2,21 @@
 
 ## Reporting a vulnerability
 
-Do not publish credentials, private keys, server addresses, secret files, or exploitable details in a public issue. Use GitHub's private vulnerability reporting feature for this repository if it is enabled. Otherwise, open a minimal issue requesting a private contact route without disclosing the vulnerability details.
+Do not publish credentials, private keys, password files, server addresses, or exploitable details in a public issue. Use GitHub's private vulnerability reporting feature for this repository if it is enabled. Otherwise, open a minimal issue requesting a private contact route without disclosing vulnerability details.
 
 ## Deployment guidance
 
-- Do not expose Webtop directly to the public Internet.
-- Remote NIMBORA deployments bind to server loopback. Prefer an SSH tunnel or VPN for access.
-- If a reverse proxy is required, configure strong authentication, valid TLS, and strict network access controls.
-- Use a unique desktop password of at least 12 characters.
-- Keep the host OS, Docker/Podman, and Webtop image updated.
-- Protect local `~/.local/share/nimbora` and remote `/opt/nimbora` directories.
-- Never commit passwords, SSH private keys, access tokens, backups, or personal configuration.
+- Treat Webtop desktop access as privileged; the container includes a terminal with elevated privileges.
+- Local installation binds to 127.0.0.1 by default.
+- Remote installation binds to 0.0.0.0; do not expose the service directly to the public Internet.
+- Prefer a VPN or an authenticated reverse proxy with valid TLS and strict network access controls.
+- Use a unique password. The installer enforces a minimum of 8 characters.
+- Protect the data directory (default /opt/webtop), especially secrets/webtop-password and backup archives.
+- Keep the host OS, Docker/Podman, and upstream Webtop image updated.
+- Never commit passwords, SSH private keys, tokens, secret files, backups, or personal desktop data.
 
 ## Password handling limitation
 
-The upstream Webtop container accepts its login password through an environment variable. Host administrators and users with sufficient container-engine permissions may be able to inspect container configuration and recover that value. Treat host and container-engine access as privileged. NIMBORA does not claim to provide a secret vault or encrypted credential storage.
+WEBTOP stores the password in a host-side file with restrictive permissions and mounts it read-only into the container. This reduces exposure compared with placing the raw password directly in the container's environment, but it is not an encrypted secret vault. Host root and users with sufficient container-engine privileges must be treated as trusted administrators.
 
-Webtop includes a desktop and terminal. An exposed or compromised instance can provide access to the container and its mounted data.
+Webtop includes a terminal with elevated privileges inside the container. An exposed or compromised instance can provide access to the container and its mounted data.

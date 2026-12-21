@@ -6,7 +6,6 @@
 Thumbs.db
 
 # Local application data, logs, and backups
-nimbora-backups/
 webtop-backups/
 *.tar
 *.tar.gz

@@ -1,15 +1,16 @@
-# Verifying downloads
+# Verifying WEBTOP downloads
 
-To generate checksums from a fresh checkout, run:
+To generate a checksum for the exact script you downloaded, run:
 
-```bash
-sha256sum nimbora.sh webtop.sh
-```
+~~~
+sha256sum webtop.sh
+~~~
 
-To verify a locally generated checksum file:
+To save and later verify a local checksum file:
 
-```bash
+~~~
+sha256sum webtop.sh > SHA256SUMS
 sha256sum --check SHA256SUMS
-```
+~~~
 
-Do not trust a checksum copied from an untrusted mirror. Generate it from the exact release artifact you downloaded or use a signed release when available.
+Generate the checksum from the exact release artifact you downloaded. Do not trust a checksum copied from an untrusted mirror.

@@ -1,4 +1,4 @@
-name: Validate NIMBORA
+name: Validate WEBTOP
 
 on:
   push:
@@ -15,11 +15,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Install ShellCheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
-      - name: Check NIMBORA Bash syntax
-        run: bash -n nimbora.sh
+      - name: Check WEBTOP Bash syntax
+        run: bash -n webtop.sh
       - name: Run ShellCheck
-        run: shellcheck -x -S error nimbora.sh
+        run: shellcheck -x -S error webtop.sh
       - name: Check version output
-        run: bash nimbora.sh --version
+        run: test "$(bash webtop.sh --version)" = "4.1.2"
       - name: Check help output
-        run: bash nimbora.sh --help
+        run: bash webtop.sh --help | grep -q "WEBTOP 4.1.2"
