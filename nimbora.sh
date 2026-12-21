@@ -73,7 +73,7 @@ remote_install(){
   needssh=$(command -v ssh) || { say '[FAIL] OpenSSH client is required.'; return 1; }
   read -r -p 'Server IP or hostname: ' host
   read -r -p 'SSH username: ' account
-  [[ $user =~ ^[a-zA-Z0-9._-]+$ ]] || { say '[FAIL] Invalid SSH username.'; return 1; }
+  [[ $account =~ ^[a-zA-Z0-9._-]+$ ]] || { say '[FAIL] Invalid SSH username.'; return 1; }
   read -r -p 'SSH port [22]: ' sport; sport=${sport:-22}
   runtime || return 0; engine=$ENGINE
   profile; image=$IMAGE
