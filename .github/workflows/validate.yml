@@ -13,8 +13,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: Check NIMBORA Bash syntax
-        run: bash -n nimbora.sh
+        run: bash -n nimbora.sh webtop.sh
+      - name: Run ShellCheck
+        run: shellcheck -x nimbora.sh webtop.sh
       - name: Check version output
         run: ./nimbora.sh --version
       - name: Check help output
