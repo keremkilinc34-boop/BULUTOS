@@ -1,4 +1,4 @@
-name: Validate WEBTOP
+name: Validate NIMBORA
 
 on:
   push:
@@ -13,9 +13,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Check Bash syntax
-        run: bash -n webtop.sh
+      - name: Check NIMBORA Bash syntax
+        run: bash -n nimbora.sh
       - name: Check version output
-        run: ./webtop.sh --version
+        run: ./nimbora.sh --version
       - name: Check help output
-        run: ./webtop.sh --help
+        run: ./nimbora.sh --help
