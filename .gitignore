@@ -1,0 +1,19 @@
+# Local editor and operating-system files
+.*.sw?
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Local WEBTOP data and backups
+webtop-backups/
+*.tar
+*.tar.gz
+*.bak
+*.log
+
+# Local secrets and environment files
+.env
+.env.*
+*.secret
+secrets/

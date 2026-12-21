@@ -1,0 +1,21 @@
+name: Validate WEBTOP
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shell-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check Bash syntax
+        run: bash -n webtop.sh
+      - name: Check version output
+        run: ./webtop.sh --version
+      - name: Check help output
+        run: ./webtop.sh --help
