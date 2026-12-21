@@ -1,18 +1,19 @@
-# Local editor and operating-system files
+# Editor and operating-system files
 .*.sw?
 *.swp
 *~
 .DS_Store
 Thumbs.db
 
-# Local WEBTOP data and backups
+# Local application data, logs, and backups
+nimbora-backups/
 webtop-backups/
 *.tar
 *.tar.gz
 *.bak
 *.log
 
-# Local secrets and environment files
+# Secrets and environment files
 .env
 .env.*
 *.secret
