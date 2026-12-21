@@ -1,20 +1,18 @@
 # Changelog
 
-## 4.1.2
+## 1.1.0
 
-- Restored the large WEBTOP ASCII startup banner.
-- Added blue-to-white terminal branding and responsive banner sizing.
-- Preserved the keyboard-driven menu and stable screen redraw behavior.
-- Kept the installer dependency-free apart from standard shell utilities and the selected container engine/SSH client.
+- Fixed arrow-key menu navigation under Bash strict mode.
+- Added input validation for desktop usernames and SSH arguments.
+- Safely shell-escaped remote deployment arguments.
+- Changed remote Webtop binding to server loopback; documented SSH-tunnel access.
+- Added confirmation before replacing an existing container.
+- Updated project documentation to match implemented features and current security limitations.
 
-## 4.1.1
+## 1.0.0
 
-- Fixed menu redraw positioning when terminal rows wrap.
-- Improved arrow-key navigation and numeric fallback behavior.
-- Restored terminal cursor visibility after leaving the menu.
-
-## 4.1.0
-
-- Added desktop appearance profiles inspired by Windows and macOS using KDE.
-- Expanded Linux image and desktop choices.
-- Added host checks, diagnostics, backup support, and update recovery behavior.
+- Introduced the NIMBORA name and blue-and-white terminal banner.
+- Added keyboard-driven navigation.
+- Added local Docker/Podman deployment and remote SSH deployment.
+- Added selectable LinuxServer Webtop image profiles.
+- Added basic local container management and diagnostics.
