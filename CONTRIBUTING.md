@@ -1,26 +1,28 @@
 # Contributing
 
-Thanks for considering a contribution to WEBTOP.
+Thanks for considering a contribution to NIMBORA.
 
-## Before changing code
+## Project principles
 
-- Open an issue to describe a bug or proposed feature.
-- Keep the single-file Bash installer approach unless a change is discussed first.
-- Do not add Python, Paramiko, or `sshpass` as runtime requirements.
+- Keep the primary installer in `nimbora.sh` unless a change is agreed first.
+- Keep the application Bash-based; do not add Python, Paramiko, or `sshpass` as runtime requirements.
+- Do not claim a feature works unless its behavior has been implemented and tested.
+- Preserve existing user configuration when replacing or removing a container.
+- Prefer loopback-only network bindings and secure defaults.
 - Never include credentials, SSH keys, password files, or personal server data.
 
 ## Before submitting
 
-Run:
+Run the following checks:
 
 ```bash
-bash -n webtop.sh
-./webtop.sh --version
-./webtop.sh --help
+bash -n nimbora.sh
+./nimbora.sh --version
+./nimbora.sh --help
 ```
 
-Describe what was tested. Clearly distinguish syntax/unit checks from a real installation on a physical or remote server.
+Describe the tests you actually performed. Clearly distinguish syntax/CLI checks from a live Docker or Podman deployment.
 
 ## Pull requests
 
-Keep changes focused, explain user-visible behavior, and update README/CHANGELOG when applicable. Avoid claiming support for a distribution, desktop, or container engine unless it has been checked against the upstream Webtop image documentation.
+Keep changes focused, explain user-visible behavior, and update `README.md`, `INSTALLING.md`, `SECURITY.md`, and `CHANGELOG.md` when relevant. Confirm that any selected image tag exists in the upstream LinuxServer Webtop documentation.
