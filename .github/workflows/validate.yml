@@ -1,4 +1,4 @@
-name: Validate CLOUD TOP
+name: Validate Bulut OS
 
 on:
   push:
@@ -11,15 +11,14 @@ jobs:
   shell-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
       - name: Install ShellCheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
-      - name: Check CLOUD TOP Bash syntax
-        run: bash -n cloudtop.sh
-      - name: Run ShellCheck
-        run: shellcheck -x -S error cloudtop.sh
-      - name: Check version output
-        run: test "$(bash cloudtop.sh --version)" = "4.1.2"
-      - name: Check help output
-        run: bash cloudtop.sh --help | grep -q "CLOUD TOP 4.1.2"
+      - name: Bash syntax
+        run: bash -n bulutos.sh
+      - name: ShellCheck
+        run: shellcheck -x -S error bulutos.sh
+      - name: Version
+        run: test "$(bash bulutos.sh --version)" = "4.2.0"
+      - name: Help
+        run: bash bulutos.sh --help | grep -q "BULUTOS 4.2.0"
