@@ -1,6 +1,6 @@
-# WEBTOP 4.1.2 Installation Guide
+# Cloud Top 4.1.2 Installation Guide
 
-This guide follows the behavior implemented in the repository's webtop.sh.
+This guide follows the behavior implemented in the repository's cloudtop.sh.
 
 ## Local installation
 
@@ -8,15 +8,15 @@ This guide follows the behavior implemented in the repository's webtop.sh.
 2. Clone the repository and enter its directory:
 
    ~~~
-   git clone https://github.com/keremkilinc34-boop/webtop.git
-   cd webtop
+   git clone https://github.com/keremkilinc34-boop/claoudtop.git
+   cd claoudtop
    ~~~
 
 3. Start the installer:
 
    ~~~
-   chmod +x webtop.sh
-   ./webtop.sh
+   chmod +x cloudtop.sh
+   ./cloudtop.sh
    ~~~
 
 4. Select **Install on this computer**.
@@ -37,7 +37,7 @@ The first browser visit may show a self-signed certificate warning because the u
    ssh YOUR_SSH_USER@YOUR_SERVER
    ~~~
 
-3. Run ./webtop.sh and select **Deploy to another server**.
+3. Run ./cloudtop.sh and select **Deploy to another server**.
 4. Enter the server host, SSH port, SSH username, container engine, image, desktop settings, and Webtop credentials.
 5. Review the summary. The installer asks whether to replace an existing Webtop container while preserving its configuration, and whether to add a UFW/firewalld allow rule.
 6. Confirm deployment and complete any SSH or remote sudo prompts.
@@ -46,13 +46,13 @@ Remote deployment binds the Webtop port to 0.0.0.0. Configure the provider firew
 
 ## Data and management
 
-The default data root is /opt/webtop. It contains the persistent config directory, secrets/webtop-password, webtop.conf, and generated backups.
+The default data root is /opt/cloudtop. It contains the persistent config directory, secrets/cloudtop-password, cloudtop.conf, and generated backups.
 
-To manage a deployment, run ./webtop.sh again and choose local or remote management. Actions include status, logs, restart, stop, start, backup, diagnostics, update, and container removal.
+To manage a deployment, run ./cloudtop.sh again and choose local or remote management. Actions include status, logs, restart, stop, start, backup, diagnostics, update, and container removal.
 
 Container removal keeps the persistent configuration and password files. The update action creates a backup before attempting an image update and includes a rollback path if the new container does not become ready.
 
-For local data-root customization, set WEBTOP_DATA_DIR before starting the installer. For remote data-root customization, set WEBTOP_REMOTE_BASE in the environment of the local WEBTOP process.
+For local data-root customization, set CLOUD TOP_DATA_DIR before starting the installer. For remote data-root customization, set CLOUD TOP_REMOTE_BASE in the environment of the local CLOUD TOP process.
 
 ## Troubleshooting
 
