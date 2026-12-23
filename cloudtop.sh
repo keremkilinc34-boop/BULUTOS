@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # CLOUDTOP 4.1.2 - Single-file Linux desktop installer
 # Local GUI install: Debian, Fedora, Arch (and close derivatives)
-# Remote install: deploy Webtop to another Linux server over OpenSSH.
+# Remote install: deploy a browser-accessible Linux desktop to another server over OpenSSH.
 # No Python, Paramiko, sshpass, KVM, or separate shell modules are used.
 
 set -Eeuo pipefail
@@ -11,7 +11,7 @@ VERSION="4.1.2"
 CONTAINER_NAME="cloudtop"
 DEFAULT_BASE="/opt/cloudtop"
 PODMAN_UNIT_DIR="${CLOUDTOP_SYSTEMD_UNIT_DIR:-/etc/systemd/system}"
-REMOTE_REL=".cache/webtop-installer-$(date +%Y%m%d%H%M%S)-$$-${RANDOM:-0}"
+REMOTE_REL=".cache/cloudtop-installer-$(date +%Y%m%d%H%M%S)-$$-${RANDOM:-0}"
 LOCAL_TMP_DIR=""
 REMOTE_TMP_CREATED=0
 SSH_TARGET=""
@@ -35,7 +35,7 @@ DESKTOP_PROFILE="classic"
 PROFILE_LABEL="Classic Linux"
 SHM_SIZE="1gb"
 CLOUDTOP_PORT="3001"
-AUTH_USER="webtop"
+AUTH_USER="cloudtop"
 TZ_VALUE="Europe/Istanbul"
 CLOUDTOP_PASSWORD=""
 BROWSER_HOST="localhost"
@@ -363,17 +363,17 @@ choose_webtop_image() {
 
 collect_webtop_settings() {
   local confirm_password
-  AUTH_USER="$(ask_default 'Webtop login username' 'webtop')" || return 1
+  AUTH_USER="$(ask_default 'Cloud Top login username' 'cloudtop')" || return 1
   valid_login_user "$AUTH_USER" || { log_error 'Username may contain letters, numbers, dot, underscore, and hyphen.'; return 1; }
-  CLOUDTOP_PORT="$(ask_default 'Webtop HTTPS port' '3001')" || return 1
+  CLOUDTOP_PORT="$(ask_default 'Cloud Top HTTPS port' '3001')" || return 1
   valid_port "$CLOUDTOP_PORT" || { log_error 'Invalid TCP port.'; return 1; }
   TZ_VALUE="$(ask_default 'Timezone (e.g. Europe/Istanbul)' 'Europe/Istanbul')" || return 1
   [[ "$TZ_VALUE" =~ ^[A-Za-z0-9_+./-]+$ ]] || { log_error 'Invalid timezone format.'; return 1; }
 
   while true; do
-    printf 'Webtop password (minimum 8 characters): '
+    printf 'Cloud Top password (minimum 8 characters): '
     IFS= read -rs CLOUDTOP_PASSWORD || return 1
-    printf '\nConfirm Webtop password: '
+    printf '\nConfirm Cloud Top password: '
     IFS= read -rs confirm_password || return 1
     printf '\n'
     (( ${#CLOUDTOP_PASSWORD} >= 8 )) || { log_warn 'Use a password with at least 8 characters.'; continue; }
@@ -670,7 +670,7 @@ create_webtop_container() {
   # a plain `[[ -s ... ]]` check runs without sudo and incorrectly reports the
   # valid secret as missing. Perform the existence/size check with root_run.
   if ! root_run test -s "$secret_file"; then
-    log_error "Webtop password secret is missing or empty: $secret_file"
+    log_error "Cloud Top password secret is missing or empty: $secret_file"
     return 1
   fi
   root_run chown -R "${puid}:${pgid}" "$base/config"
@@ -710,13 +710,13 @@ create_webtop_container() {
 
 wait_for_webtop() {
   local engine="$1" port="$2" attempt
-  log_info 'Waiting for the Webtop service to become available...'
+  log_info 'Waiting for the Cloud Top desktop service to become available...'
   for attempt in $(seq 1 45); do
     if root_run "$engine" container inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
       local state
       state="$(root_run "$engine" inspect -f '{{.State.Status}}' "$CONTAINER_NAME" 2>/dev/null || true)"
       if [[ "$state" == running ]] && (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
-        log_ok 'Webtop is running and accepting HTTPS connections.'
+        log_ok 'Cloud Top desktop is running and accepting HTTPS connections.'
         return 0
       fi
     fi
@@ -799,14 +799,14 @@ install_local_flow() {
   printf '  Computer:       %s\n  Container:      %s\n  Image:          %s\n  Appearance:     %s\n  Shared memory:  %s\n  Engine:         %s\n  HTTPS URL:      https://localhost:%s\n  Data directory: %s\n  Bind address:   127.0.0.1 (local computer only)\n' \
     "$OS_PRETTY" "$CONTAINER_NAME" "$IMAGE" "$PROFILE_LABEL" "$SHM_SIZE" "$ENGINE" "$CLOUDTOP_PORT" "$REMOTE_BASE"
   log_warn 'The Webtop GUI includes a terminal with elevated privileges inside its container. The local install binds only to 127.0.0.1.'
-  ask_yes_no 'Install Webtop on this computer now?' 'yes' || { log_info 'Installation cancelled.'; return 0; }
+  ask_yes_no 'Install Cloud Top on this computer now?' 'yes' || { log_info 'Installation cancelled.'; return 0; }
 
   check_host_resources || return 1
   install_engine_packages "$ENGINE" "$OS_FAMILY" || return 1
   start_engine "$ENGINE" || return 1
 
   if container_exists "$ENGINE" "$CONTAINER_NAME"; then
-    ask_yes_no 'A Webtop container already exists. Replace it and keep the existing config directory?' 'no' || return 0
+    ask_yes_no 'A Cloud Top container already exists. Replace it and keep the existing config directory?' 'no' || return 0
     REPLACE_EXISTING='yes'
     if [[ "$ENGINE" == podman ]]; then remove_podman_service; fi
     root_run "$ENGINE" rm -f "$CONTAINER_NAME"
@@ -824,7 +824,7 @@ install_local_flow() {
   chmod 600 "$LOCAL_TMP_DIR/cloudtop-password"
   root_run install -m 600 "$LOCAL_TMP_DIR/cloudtop-password" "$secret_path"
   if ! root_run test -s "$secret_path"; then
-    log_error "Could not securely create the Webtop password secret at $secret_path"
+    log_error "Could not securely create the Cloud Top password secret at $secret_path"
     return 1
   fi
   unset CLOUDTOP_PASSWORD
@@ -839,10 +839,10 @@ install_local_flow() {
   rm -rf -- "$LOCAL_TMP_DIR"; LOCAL_TMP_DIR=''
   unset CLOUDTOP_PASSWORD
 
-  log_ok 'Local Webtop deployment completed.'
+  log_ok 'Local Cloud Top deployment completed.'
   open_browser "https://localhost:${CLOUDTOP_PORT}/"
-  printf 'Webtop username: %s\n' "$AUTH_USER"
-  printf 'Webtop password: the one you entered during setup.\n'
+  printf 'Cloud Top username: %s\n' "$AUTH_USER"
+  printf 'Cloud Top password: the one you entered during setup.\n'
   log_warn 'The first browser visit may show a self-signed certificate warning. Accept it for localhost.'
 }
 
@@ -961,7 +961,7 @@ install_remote_flow() {
   unset CLOUDTOP_PASSWORD
   log_ok 'Remote Webtop deployment completed.'
   printf '\n%bOpen this address in your browser:%b\n  https://%s:%s/\n' "$C_WHITE" "$C_RESET" "$BROWSER_HOST" "$CLOUDTOP_PORT"
-  printf 'Webtop username: %s\nWebtop password: the one you entered during setup.\n' "$AUTH_USER"
+  printf 'Cloud Top username: %s\nCloud Top password: the one you entered during setup.\n' "$AUTH_USER"
   log_warn 'Allow TCP port 3001 (or your selected port) in the provider firewall/security group. The container uses its own self-signed HTTPS certificate.'
 }
 
@@ -1218,7 +1218,7 @@ local_manage_flow() {
   action="$MANAGE_ACTION"
   [[ "$action" == back ]] && return 0
   if [[ "$action" == remove ]]; then
-    ask_yes_no 'Remove the Webtop container? Persistent files will remain.' 'no' || return 0
+    ask_yes_no 'Remove the Cloud Top container? Persistent files will remain.' 'no' || return 0
   fi
   root_run bash "$SCRIPT_PATH" --root-manage "$action" "$REMOTE_BASE/cloudtop.conf"
 }
@@ -1232,7 +1232,7 @@ remote_manage_flow() {
   if [[ "$action" == remove ]]; then
     ask_yes_no 'Remove the remote Webtop container? Persistent files will remain.' 'no' || return 0
   fi
-  remote_config="$(ask_default 'Remote Webtop config file' '/opt/cloudtop/cloudtop.conf')" || return 1
+  remote_config="$(ask_default 'Remote Cloud Top config file' '/opt/cloudtop/cloudtop.conf')" || return 1
   [[ "$remote_config" =~ ^/[A-Za-z0-9._/-]+$ && ! "$remote_config" =~ (^|/)\.\.(/|$) ]] || { log_error 'Use an absolute remote config path with only letters, numbers, dots, underscores, slashes, and hyphens; .. components are not allowed.'; return 1; }
   LOCAL_TMP_DIR="$(mktemp -d)"
   chmod 700 "$LOCAL_TMP_DIR"
