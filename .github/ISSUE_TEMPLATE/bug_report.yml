@@ -1,50 +1,50 @@
-name: Hata bildirimi
-description: Bulut OS ile ilgili bir hatayı bildir
-title: "[HATA] "
+name: Bug report
+description: Report a problem with Bulut OS
+title: "[BUG] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: "Parola, SSH özel anahtarı, token veya gizli sunucu bilgisi paylaşma."
+      value: "Do not share passwords, private SSH keys, tokens, or confidential server information."
   - type: input
     id: version
     attributes:
-      label: Bulut OS sürümü
+      label: Bulut OS version
       placeholder: "4.2.0"
     validations:
       required: true
   - type: input
     id: distro
     attributes:
-      label: Linux dağıtımı ve sürümü
+      label: Linux distribution and version
     validations:
       required: true
   - type: dropdown
     id: engine
     attributes:
-      label: Kurulum motoru
-      options: [Docker, Podman, "Uzak SSH", "Emin değilim"]
+      label: Installation method / engine
+      options: [Docker, Podman, "Remote SSH", "Not sure"]
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Hatayı oluşturma adımları
+      label: Steps to reproduce
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Beklenen davranış
+      label: Expected behavior
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
-      label: Gerçekte ne oldu?
+      label: What actually happened?
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Hata mesajı ve günlükler (gizli bilgileri sil)
+      label: Error message and logs (remove sensitive information)
