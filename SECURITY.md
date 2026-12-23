@@ -1,14 +1,14 @@
-# Güvenlik politikası
+# Security Policy
 
-## Güvenlik açığı bildirimi
-Parola, özel anahtar, token, sunucu adresi veya istismar ayrıntılarını herkese açık issue içinde paylaşma. GitHub özel güvenlik bildirimi etkinse onu kullan; değilse ayrıntı vermeden özel iletişim kanalı talep et.
+## Reporting a vulnerability
+Do not share passwords, private keys, tokens, server addresses, or exploit details in a public issue. If GitHub private vulnerability reporting is enabled, use it. Otherwise, request a private contact channel without disclosing sensitive details.
 
-## Dağıtım güvenliği
-- Webtop masaüstü erişimini ayrıcalıklı erişim olarak kabul et.
-- Yerel kurulum 127.0.0.1 adresine bağlanır.
-- Uzak kurulum 0.0.0.0 adresine bağlanır; hizmeti doğrudan internete açma.
-- VPN veya kimlik doğrulamalı TLS ters proxy tercih et.
-- /opt/bulutos dizinini, secrets/bulutos-password dosyasını ve yedekleri koru.
-- Parola, SSH özel anahtarı, token veya kişisel verileri depoya ekleme.
+## Deployment security
+- Treat access to the Webtop desktop as privileged access.
+- Local installation binds to 127.0.0.1.
+- Remote installation binds to 0.0.0.0; do not expose the service directly to the internet.
+- Prefer a VPN or an authenticated TLS reverse proxy.
+- Protect the /opt/bulutos directory, the secrets/bulutos-password file, and backups.
+- Never add passwords, private SSH keys, tokens, or personal data to the repository.
 
-Parola ana makinede kısıtlı izinli dosyada saklanır ve container içine salt okunur bağlanır. Bu şifreli bir parola kasası değildir; host root ve container motoru yöneticileri güvenilir kabul edilmelidir.
+The password is stored on the host in a file with restricted permissions and mounted into the container as read-only. This is not an encrypted password vault; host root users and container-engine administrators must be trusted.
