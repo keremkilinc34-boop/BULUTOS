@@ -1,6 +1,8 @@
 <img width="871" height="276" alt="banner" src="https://github.com/user-attachments/assets/d5a3e2c9-c716-47d9-8f4d-c789d2ee85a9" />
 <div align="center">
 
+<img src="cloud-top-logo.svg" width="100%" alt="Cloud Top logo">
+
 <img src="images/banner.png" width="100%" alt="CLOUD TOP Banner">
 
 # Cloud Top
