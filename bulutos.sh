@@ -798,7 +798,7 @@ install_local_flow() {
   printf '\n%bLOCAL INSTALLATION SUMMARY%b\n' "$C_BOLD" "$C_RESET"
   printf '  Computer:       %s\n  Container:      %s\n  Image:          %s\n  Appearance:     %s\n  Shared memory:  %s\n  Engine:         %s\n  HTTPS URL:      https://localhost:%s\n  Data directory: %s\n  Bind address:   127.0.0.1 (local computer only)\n' \
     "$OS_PRETTY" "$CONTAINER_NAME" "$IMAGE" "$PROFILE_LABEL" "$SHM_SIZE" "$ENGINE" "$BULUTOS_PORT" "$REMOTE_BASE"
-  log_warn 'The Webtop GUI includes a terminal with elevated privileges inside its container. The local install binds only to 127.0.0.1.'
+  log_warn 'The Bulut OS desktop includes a terminal with elevated privileges inside its container. The local install binds only to 127.0.0.1.'
   ask_yes_no 'Install Bulut OS on this computer now?' 'yes' || { log_info 'Installation cancelled.'; return 0; }
 
   check_host_resources || return 1
@@ -929,7 +929,7 @@ install_remote_flow() {
   REMOTE_BASE="${BULUTOS_REMOTE_BASE:-/opt/bulutos}"
   OPEN_FIREWALL='no'
   REPLACE_EXISTING='no'
-  if ask_yes_no 'Replace an existing Bulut OS container named webtop if present? Persistent /config data will be kept.' 'no'; then REPLACE_EXISTING='yes'; fi
+  if ask_yes_no 'Replace an existing Bulut OS container named bulutos if present? Persistent /config data will be kept.' 'no'; then REPLACE_EXISTING='yes'; fi
   if ask_yes_no 'Add an allow rule to UFW/firewalld on the remote server?' 'no'; then OPEN_FIREWALL='yes'; fi
 
   printf '\n%bREMOTE DEPLOYMENT SUMMARY%b\n' "$C_BOLD" "$C_RESET"
@@ -1259,7 +1259,7 @@ Main features:
   - Install Bulut OS locally on Debian, Fedora, Arch Linux, and close derivatives.
   - Open the Bulut OS desktop GUI automatically in the local browser.
   - Deploy Bulut OS to another Linux server over SSH.
-  - Official Alpine, Ubuntu, Debian, Fedora, and Arch Webtop images.
+  - Official Alpine, Ubuntu, Debian, Fedora, and Arch Linux desktop images.
   - KDE, XFCE, MATE, i3, and Ubuntu LXQt desktop choices.
   - Windows-inspired and macOS-inspired KDE appearance presets.
   - Config backups, host resource preflight, and diagnostics.
