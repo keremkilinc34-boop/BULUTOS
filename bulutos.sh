@@ -46,13 +46,14 @@ REMOTE_BASE="${BULUTOS_DATA_DIR:-$DEFAULT_BASE}"
 PUID="${SUDO_UID:-$(id -u)}"
 PGID="${SUDO_GID:-$(id -g)}"
 
-# Green terminal theme for the BULUT OS brand.
+# Blue-to-white terminal theme. Use 256-colour ANSI codes for wider terminal
+# compatibility than true-colour escape sequences.
 if [[ -t 1 && "${TERM:-dumb}" != dumb ]]; then
-  C_BLUE=$'\033[38;5;82m'
-  C_SKY=$'\033[38;5;82m'
-  C_PALE=$'\033[38;5;82m'
-  C_WHITE=$'\033[38;5;82m'
-  C_GREEN=$'\033[38;5;82m'
+  C_BLUE=$'\033[38;5;33m'
+  C_SKY=$'\033[38;5;75m'
+  C_PALE=$'\033[38;5;153m'
+  C_WHITE=$'\033[38;5;15m'
+  C_GREEN=$'\033[38;5;78m'
   C_YELLOW=$'\033[38;5;221m'
   C_RED=$'\033[38;5;203m'
   C_DIM=$'\033[38;5;245m'
@@ -105,7 +106,7 @@ banner() {
     '01110/10001/10001/10001/10001/10001/01110'  # O
     '11110/10001/10001/11110/10000/10000/10000'  # P
   )
-  local -a gradient=("$C_GREEN" "$C_GREEN" "$C_GREEN" "$C_GREEN" "$C_GREEN" "$C_GREEN")
+  local -a gradient=("$C_BLUE" "$C_BLUE" "$C_SKY" "$C_PALE" "$C_WHITE" "$C_WHITE")
   local -a glyph_rows=()
   local term_cols="${COLUMNS:-80}" scale=2 logo_width pad row g col bit
 
@@ -189,7 +190,7 @@ menu_select() {
     printf '%b%s%b\n' "$C_WHITE$C_BOLD" "$prompt" "$C_RESET" >&"$tty_fd"
     for i in "${!options[@]}"; do
       if (( i == selected )); then
-        printf '  %b❯ %s%b\n' "$C_GREEN$C_BOLD" "${options[$i]}" "$C_RESET" >&"$tty_fd"
+        printf '  %b❯ %s%b\n' "$C_BLUE$C_BOLD" "${options[$i]}" "$C_RESET" >&"$tty_fd"
       else
         printf '    %b%s%b\n' "$C_DIM" "${options[$i]}" "$C_RESET" >&"$tty_fd"
       fi
