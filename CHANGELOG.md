@@ -1,13 +1,13 @@
-# Değişiklik günlüğü
+# Changelog
 
 ## Bulut OS 4.2.0
-- Proje markası Cloud Top'tan Bulut OS'a geçirildi.
-- Ana betik cloudtop.sh yerine bulutos.sh olarak adlandırıldı.
-- Yapılandırma, container, servis ve varsayılan veri yolları Bulut OS adıyla güncellendi.
-- README, kurulum, katkı ve güvenlik belgeleri yenilendi.
-- Yeni banner ve hata bildirim şablonu eklendi.
-- LinuxServer Webtop imaj adları üst proje gereği korundu.
+- Rebranded the project from Cloud Top to Bulut OS.
+- Renamed the main script from cloudtop.sh to bulutos.sh.
+- Updated configuration, container, service, and default data paths to use the Bulut OS name.
+- Refreshed the README, installation, contribution, and security documentation.
+- Added a new banner and bug-report template.
+- Kept LinuxServer Webtop image names unchanged because they belong to the upstream project.
 
 ## 4.1.2
-- Tek dosyalı Bash aracı; yerel GUI ve SSH ile uzak kurulum.
-- Docker/Podman, masaüstü seçenekleri, yedekleme, tanılama ve güncelleme/geri alma akışı.
+- Single-file Bash tool with local GUI installation and remote installation over SSH.
+- Docker/Podman support, desktop choices, backups, diagnostics, and update/rollback workflow.
