@@ -1,20 +1,20 @@
 <img width="871" height="276" alt="banner" src="https://github.com/user-attachments/assets/d5a3e2c9-c716-47d9-8f4d-c789d2ee85a9" />
 <div align="center">
 
-<img src="images/banner.png" width="100%" alt="WEBTOP Banner">
+<img src="images/banner.png" width="100%" alt="CLOUD TOP Banner">
 
-# WEBTOP
+# Cloud Top
 
 ### Next Generation Linux Desktop
 
 </div>
-# WEBTOP
+# Cloud Top
 
-WEBTOP is a single-file Bash installer and management tool for [LinuxServer Webtop](https://github.com/linuxserver/docker-webtop). It installs a browser-accessible Linux desktop on the current computer or deploys one to a remote Linux server over SSH.
+Cloud Top is a single-file Bash installer and management tool for [LinuxServer Webtop](https://github.com/linuxserver/docker-webtop). It installs a browser-accessible Linux desktop on the current computer or deploys one to a remote Linux server over SSH.
 
-**Current source version: 4.1.2**
+**Current source version: 4.1.2 (branding refresh)**
 
-> WEBTOP runs a Linux desktop in a container. The Windows-inspired and macOS-inspired options are KDE appearance presets; they do not install or run the Windows or macOS operating systems.
+> CLOUD TOP runs a Linux desktop in a container. The Windows-inspired and macOS-inspired options are KDE appearance presets; they do not install or run the Windows or macOS operating systems.
 
 ## Features in 4.1.2
 
@@ -39,11 +39,11 @@ For local installation:
 - Bash on a supported Linux host.
 - Internet access to download container images and, when needed, packages.
 - sudo privileges for system and container setup.
-- A supported container engine (WEBTOP can install Docker or Podman through a detected supported package manager).
+- A supported container engine (CLOUD TOP can install Docker or Podman through a detected supported package manager).
 
 For remote deployment:
 
-- OpenSSH client and scp on the computer running WEBTOP.
+- OpenSSH client and scp on the computer running CLOUD TOP.
 - SSH access to a Linux server with a root account or sudo.
 - Internet access and a supported package manager on the server if the selected container engine needs to be installed.
 
@@ -52,10 +52,10 @@ The script does not require Python, Paramiko, sshpass, KVM, or separate shell mo
 ## Quick start
 
 ~~~
-git clone https://github.com/keremkilinc34-boop/webtop.git
-cd webtop
-chmod +x webtop.sh
-./webtop.sh
+git clone https://github.com/keremkilinc34-boop/claoudtop.git
+cd claoudtop
+chmod +x cloudtop.sh
+./cloudtop.sh
 ~~~
 
 Choose **Install on this computer** or **Deploy to another server** from the main menu. The default HTTPS port is 3001.
@@ -63,26 +63,26 @@ Choose **Install on this computer** or **Deploy to another server** from the mai
 CLI checks:
 
 ~~~
-bash webtop.sh --version
-bash webtop.sh --help
+bash cloudtop.sh --version
+bash cloudtop.sh --help
 ~~~
 
 ## Desktop and image options
 
 Choose a base image (Debian, Ubuntu, Fedora, Arch Linux, or Alpine), then choose a desktop workflow. The preset options are Windows-inspired KDE, macOS-inspired KDE, modern XFCE, classic MATE, or keyboard-driven i3. Manual desktop selection is also available; LXQt is offered for Ubuntu.
 
-These options configure a Linux desktop appearance and environment only. WEBTOP does not install Windows or macOS.
+These options configure a Linux desktop appearance and environment only. CLOUD TOP does not install Windows or macOS.
 
 ## Data locations
 
-By default, WEBTOP stores data under:
+By default, CLOUD TOP stores data under:
 
-- /opt/webtop/config — persistent desktop configuration and user files.
-- /opt/webtop/secrets/webtop-password — host-side password secret, with restrictive permissions.
-- /opt/webtop/webtop.conf — installer configuration.
-- /opt/webtop/backups — configuration backup archives.
+- /opt/cloudtop/config — persistent desktop configuration and user files.
+- /opt/cloudtop/secrets/cloudtop-password — host-side password secret, with restrictive permissions.
+- /opt/cloudtop/cloudtop.conf — installer configuration.
+- /opt/cloudtop/backups — configuration backup archives.
 
-Set WEBTOP_DATA_DIR before local installation to choose a different data root. For remote deployment, set WEBTOP_REMOTE_BASE in the environment of the WEBTOP process.
+Set CLOUD TOP_DATA_DIR before local installation to choose a different data root. For remote deployment, set CLOUD TOP_REMOTE_BASE in the environment of the CLOUD TOP process.
 
 Removing the container does not remove the persistent configuration or password files. Backups contain personal desktop data and must be protected.
 
@@ -95,7 +95,7 @@ Do not expose the remote desktop directly to the public Internet. Prefer a VPN o
 
 ## Manage and update
 
-Run ./webtop.sh again and choose the local or remote management menu. Available actions include status, recent logs, restart, stop, start, configuration backup, diagnostics, image update, and container removal.
+Run ./cloudtop.sh again and choose the local or remote management menu. Available actions include status, recent logs, restart, stop, start, configuration backup, diagnostics, image update, and container removal.
 
 The update action downloads the selected image, creates a configuration backup, stages the existing container, checks the new container, and attempts to restore the previous container if the update does not become ready.
 
@@ -120,4 +120,4 @@ These automated checks do not replace a live Docker/Podman deployment test. Live
 
 ## License
 
-The WEBTOP installer and repository documentation are licensed under the MIT License. LinuxServer Webtop and other third-party components retain their own licenses.
+The CLOUD TOP installer and repository documentation are licensed under the MIT License. LinuxServer Webtop and other third-party components retain their own licenses.
