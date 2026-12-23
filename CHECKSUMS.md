@@ -1,15 +1,15 @@
-# Verifying WEBTOP downloads
+# Verifying Cloud Top downloads
 
 To generate a checksum for the exact script you downloaded, run:
 
 ~~~
-sha256sum webtop.sh
+sha256sum cloudtop.sh
 ~~~
 
 To save and later verify a local checksum file:
 
 ~~~
-sha256sum webtop.sh > SHA256SUMS
+sha256sum cloudtop.sh > SHA256SUMS
 sha256sum --check SHA256SUMS
 ~~~
 
