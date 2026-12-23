@@ -573,7 +573,7 @@ check_host_resources() {
   arch="$(uname -m)"
   case "$arch" in
     x86_64|aarch64|arm64) ;;
-    *) log_error "Unsupported host architecture for official Webtop images: $arch"; return 1 ;;
+    *) log_error "Unsupported host architecture for official LinuxServer desktop images: $arch"; return 1 ;;
   esac
   if command -v free >/dev/null 2>&1; then
     available_kb="$(free -k | awk '/^Mem:/ {print $7}')"
@@ -929,14 +929,14 @@ install_remote_flow() {
   REMOTE_BASE="${BULUTOS_REMOTE_BASE:-/opt/bulutos}"
   OPEN_FIREWALL='no'
   REPLACE_EXISTING='no'
-  if ask_yes_no 'Replace an existing Webtop container named webtop if present? Persistent /config data will be kept.' 'no'; then REPLACE_EXISTING='yes'; fi
+  if ask_yes_no 'Replace an existing Bulut OS container named webtop if present? Persistent /config data will be kept.' 'no'; then REPLACE_EXISTING='yes'; fi
   if ask_yes_no 'Add an allow rule to UFW/firewalld on the remote server?' 'no'; then OPEN_FIREWALL='yes'; fi
 
   printf '\n%bREMOTE DEPLOYMENT SUMMARY%b\n' "$C_BOLD" "$C_RESET"
-  printf '  Server:       %s\n  SSH user:     %s\n  Engine:       %s\n  Webtop image: %s\n  Appearance:   %s\n  Shared memory: %s\n  HTTPS URL:    https://%s:%s\n  Data:         %s/config\n' \
+  printf '  Server:       %s\n  SSH user:     %s\n  Engine:       %s\n  Container image: %s\n  Appearance:   %s\n  Shared memory: %s\n  HTTPS URL:    https://%s:%s\n  Data:         %s/config\n' \
     "$SSH_HOST" "$SSH_USER" "$ENGINE" "$IMAGE" "$PROFILE_LABEL" "$SHM_SIZE" "$BROWSER_HOST" "$BULUTOS_PORT" "$REMOTE_BASE"
-  log_warn 'Webtop includes a terminal with passwordless sudo inside the container. Do not expose it publicly without stronger protection such as a VPN or authenticated reverse proxy.'
-  ask_yes_no 'Deploy Webtop to the remote server now?' 'no' || { log_info 'Deployment cancelled.'; return 0; }
+  log_warn 'The desktop environment includes a terminal with passwordless sudo inside the container. Do not expose it publicly without stronger protection such as a VPN or authenticated reverse proxy.'
+  ask_yes_no 'Deploy Bulut OS to the remote server now?' 'no' || { log_info 'Deployment cancelled.'; return 0; }
 
   LOCAL_TMP_DIR="$(mktemp -d)"
   chmod 700 "$LOCAL_TMP_DIR"
@@ -948,7 +948,7 @@ install_remote_flow() {
   config_file="\$HOME/${REMOTE_REL}/install.conf"
   password_file="\$HOME/${REMOTE_REL}/bulutos-password"
   remote_command="bash \"\$HOME/${REMOTE_REL}/bulutos.sh\" --remote-install \"\$HOME/${REMOTE_REL}/install.conf\" \"\$HOME/${REMOTE_REL}/bulutos-password\""
-  log_info 'Running package installation and Webtop deployment on the remote server...'
+  log_info 'Running package installation and Bulut OS deployment on the remote server...'
   if ! run_remote_root_command "$remote_command"; then
     remove_remote_temp
     rm -rf -- "$LOCAL_TMP_DIR"; LOCAL_TMP_DIR=''
@@ -959,7 +959,7 @@ install_remote_flow() {
   remove_remote_temp
   rm -rf -- "$LOCAL_TMP_DIR"; LOCAL_TMP_DIR=''
   unset BULUTOS_PASSWORD
-  log_ok 'Remote Webtop deployment completed.'
+  log_ok 'Remote Bulut OS deployment completed.'
   printf '\n%bOpen this address in your browser:%b\n  https://%s:%s/\n' "$C_WHITE" "$C_RESET" "$BROWSER_HOST" "$BULUTOS_PORT"
   printf 'Bulut OS username: %s\nBulut OS password: the one you entered during setup.\n' "$AUTH_USER"
   log_warn 'Allow TCP port 3001 (or your selected port) in the provider firewall/security group. The container uses its own self-signed HTTPS certificate.'
@@ -977,7 +977,7 @@ root_load_config() {
   . "$config_path"
   : "${ENGINE:?Missing ENGINE}" "${IMAGE:?Missing IMAGE}" "${BULUTOS_PORT:?Missing BULUTOS_PORT}" \
     "${AUTH_USER:?Missing AUTH_USER}" "${TZ_VALUE:?Missing TZ_VALUE}" "${REMOTE_BASE:?Missing REMOTE_BASE}"
-  CONTAINER_NAME="${CONTAINER_NAME:-webtop}"
+  CONTAINER_NAME="${CONTAINER_NAME:-bulutos}"
   BIND_ADDRESS="${BIND_ADDRESS:-0.0.0.0}"
   PUID="${PUID:-1000}"
   PGID="${PGID:-1000}"
@@ -992,8 +992,8 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official Webtop image tag.'
-  valid_port "$BULUTOS_PORT" || root_fail 'Invalid Webtop port.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
 
@@ -1012,7 +1012,7 @@ root_install_firewall() {
 root_deploy_from_config() {
   local config_path="$1" password_path="$2" config_owner
   root_load_config "$config_path"
-  [[ -s "$password_path" ]] || root_fail 'Webtop password file is empty or missing.'
+  [[ -s "$password_path" ]] || root_fail 'Bulut OS password file is empty or missing.'
   check_host_resources || root_fail 'Host resource preflight failed.'
   command -v "$ENGINE" >/dev/null 2>&1 || install_engine_packages "$ENGINE" "${OS_FAMILY:-}"
   if [[ "$ENGINE" == docker ]]; then
@@ -1041,12 +1041,12 @@ root_deploy_from_config() {
   fi
   root_log INFO "Pulling $IMAGE..."
   "$ENGINE" pull "$IMAGE"
-  root_log INFO 'Creating Webtop container...'
+  root_log INFO 'Creating Bulut OS container...'
   create_webtop_container "$ENGINE" "$IMAGE" "$BULUTOS_PORT" "$BIND_ADDRESS" "$AUTH_USER" "$TZ_VALUE" "$REMOTE_BASE" "$PUID" "$PGID"
   install -m 600 "$config_path" "$REMOTE_BASE/bulutos.conf"
   root_install_firewall
-  wait_for_webtop "$ENGINE" "$BULUTOS_PORT" || root_fail 'Webtop was created but its HTTPS port did not become ready. Inspect container logs.'
-  root_log OK 'Webtop container has been created and is responding.'
+  wait_for_webtop "$ENGINE" "$BULUTOS_PORT" || root_fail 'Bulut OS was created but its HTTPS port did not become ready. Inspect container logs.'
+  root_log OK 'Bulut OS container has been created and is responding.'
   printf 'BULUTOS_URL=https://%s:%s/\n' "${BROWSER_HOST:-localhost}" "$BULUTOS_PORT"
 }
 
@@ -1054,8 +1054,8 @@ create_config_backup() {
   local backup_dir="$REMOTE_BASE/backups" archive
   [[ -d "$REMOTE_BASE/config" ]] || { log_error "Config directory not found: $REMOTE_BASE/config"; return 1; }
   root_run install -d -m 700 "$backup_dir"
-  archive="$backup_dir/webtop-config-$(date +%Y%m%d-%H%M%S)-$$-${RANDOM:-0}.tar.gz"
-  log_info 'Creating a backup of persistent Webtop configuration...'
+  archive="$backup_dir/bulutos-config-$(date +%Y%m%d-%H%M%S)-$$-${RANDOM:-0}.tar.gz"
+  log_info 'Creating a backup of persistent Bulutos configuration...'
   if ! root_run tar --numeric-owner -czf "$archive" -C "$REMOTE_BASE" config; then
     root_run rm -f "$archive"
     log_error 'Backup failed; the original configuration was not changed.'
@@ -1083,7 +1083,7 @@ run_webtop_diagnostics() {
         if (exec 3<>"/dev/tcp/127.0.0.1/$BULUTOS_PORT") 2>/dev/null; then log_ok "Local TCP port $BULUTOS_PORT accepts connections."; else log_warn "Port $BULUTOS_PORT did not respond locally."; fi
       fi
     else
-      log_warn 'Webtop container was not found.'
+      log_warn 'Bulut OS container was not found.'
     fi
   else
     log_error "$ENGINE is not installed."
@@ -1096,7 +1096,7 @@ run_webtop_diagnostics() {
 
 safe_update_container() {
   local rollback_name="${CONTAINER_NAME}.rollback.$(date +%s).$$" old_exists=0 old_state
-  "$ENGINE" pull "$IMAGE" || root_fail 'Could not download the new Webtop image; the current container was left unchanged.'
+  "$ENGINE" pull "$IMAGE" || root_fail 'Could not download the new desktop image; the current container was left unchanged.'
   create_config_backup || root_fail 'Automatic config backup failed; update was cancelled.'
 
   if [[ "$ENGINE" == podman ]]; then
@@ -1115,7 +1115,7 @@ safe_update_container() {
   if create_webtop_container "$ENGINE" "$IMAGE" "$BULUTOS_PORT" "$BIND_ADDRESS" "$AUTH_USER" "$TZ_VALUE" "$REMOTE_BASE" "$PUID" "$PGID" \
       && wait_for_webtop "$ENGINE" "$BULUTOS_PORT"; then
     "$ENGINE" rm -f "$rollback_name" || log_warn "Old rollback container remains as $rollback_name."
-    log_ok 'Webtop update completed successfully.'
+    log_ok 'Bulut OS update completed successfully.'
     return 0
   fi
 
@@ -1230,7 +1230,7 @@ remote_manage_flow() {
   action="$MANAGE_ACTION"
   [[ "$action" == back ]] && return 0
   if [[ "$action" == remove ]]; then
-    ask_yes_no 'Remove the remote Webtop container? Persistent files will remain.' 'no' || return 0
+    ask_yes_no 'Remove the remote Bulut OS container? Persistent files will remain.' 'no' || return 0
   fi
   remote_config="$(ask_default 'Remote Bulut OS config file' '/opt/bulutos/bulutos.conf')" || return 1
   [[ "$remote_config" =~ ^/[A-Za-z0-9._/-]+$ && ! "$remote_config" =~ (^|/)\.\.(/|$) ]] || { log_error 'Use an absolute remote config path with only letters, numbers, dots, underscores, slashes, and hyphens; .. components are not allowed.'; return 1; }
@@ -1256,9 +1256,9 @@ Usage:
   ./bulutos.sh --version       Show version
 
 Main features:
-  - Install Webtop locally on Debian, Fedora, Arch Linux, and close derivatives.
-  - Open the Webtop desktop GUI automatically in the local browser.
-  - Deploy Webtop to another Linux server over SSH.
+  - Install Bulut OS locally on Debian, Fedora, Arch Linux, and close derivatives.
+  - Open the Bulut OS desktop GUI automatically in the local browser.
+  - Deploy Bulut OS to another Linux server over SSH.
   - Official Alpine, Ubuntu, Debian, Fedora, and Arch Webtop images.
   - KDE, XFCE, MATE, i3, and Ubuntu LXQt desktop choices.
   - Windows-inspired and macOS-inspired KDE appearance presets.
@@ -1292,7 +1292,7 @@ main() {
 
   banner
   printf 'Choose local installation to open the desktop GUI on this computer,\n'
-  printf 'or SSH deployment to install Webtop on a different Linux server.\n'
+  printf 'or SSH deployment to install Bulut OS on a different Linux server.\n'
   printf 'The installer is one Bash file; Python and separate remote scripts are not required.\n\n'
   command -v bash >/dev/null 2>&1 || die 'Bash is required.'
   [[ -r "$SCRIPT_PATH" ]] || die 'Could not locate the running bulutos.sh file.'
