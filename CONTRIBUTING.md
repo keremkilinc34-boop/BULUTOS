@@ -1,29 +1,20 @@
-# Contributing
+# Katkıda bulunma
 
-Thanks for considering a contribution to CLOUD TOP.
+Katkıların için teşekkürler.
 
-## Project principles
+- bulutos.sh tek dosyalı ana kurulum betiği olarak korunmalıdır.
+- Python, Paramiko veya sshpass çalışma zamanı gereksinimi eklenmemelidir.
+- Test edilmemiş özellikler çalışıyor gibi tanıtılmamalıdır.
+- Kullanıcı verileri güncelleme sırasında korunmalıdır.
+- Yerel kurulum varsayılan olarak loopback adresinde kalmalıdır.
+- Parola, SSH anahtarı, token, yedek veya sunucu verileri gönderilmemelidir.
 
-- Keep cloudtop.sh as the canonical single-file installer unless a change is agreed first.
-- Keep the installer Bash-based; do not add Python, Paramiko, or sshpass as runtime requirements.
-- Do not claim a feature works unless its behavior has been implemented and tested.
-- Preserve existing user configuration when replacing or updating a container.
-- Keep local deployments loopback-bound by default and document remote network exposure clearly.
-- Never include credentials, SSH keys, password files, backups, or personal server data.
+Kontroller:
+```bash
+bash -n bulutos.sh
+shellcheck -x -S error bulutos.sh
+bash bulutos.sh --version
+bash bulutos.sh --help
+```
 
-## Before submitting
-
-Run the following checks:
-
-~~~
-bash -n cloudtop.sh
-shellcheck -x -S error cloudtop.sh
-bash cloudtop.sh --version
-bash cloudtop.sh --help
-~~~
-
-Describe the tests actually performed. Clearly distinguish syntax and CLI checks from a live Docker or Podman deployment.
-
-## Pull requests
-
-Keep changes focused, explain user-visible behavior, and update README.md, INSTALLING.md, SECURITY.md, and CHANGELOG.md when relevant. Verify selected image tags against the upstream LinuxServer Webtop documentation.
+Gerçek Docker/Podman testini sözdizimi kontrolünden ayrı belirt. Davranış değişikliklerinde README.md, INSTALLING.md, SECURITY.md ve CHANGELOG.md dosyalarını güncelle.
