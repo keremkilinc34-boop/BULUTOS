@@ -1,8 +1,14 @@
 # Changelog
 
-## WEBTOP 4.1.2
+## Cloud Top branding refresh
 
-This repository now uses the maintainer-provided webtop(1).sh source as its canonical WEBTOP 4.1.2 baseline.
+- Renamed the installer entry point from `webtop.sh` to `cloudtop.sh`.
+- Updated project branding, local data paths, container name, and documentation to Cloud Top.
+- Kept upstream LinuxServer Webtop image identifiers unchanged.
+
+## CLOUD TOP 4.1.2
+
+This repository now uses the maintainer-provided webtop(1).sh source as its canonical CLOUD TOP 4.1.2 baseline.
 
 The 4.1.2 source includes:
 
