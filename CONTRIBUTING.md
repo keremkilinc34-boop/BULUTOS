@@ -1,10 +1,10 @@
 # Contributing
 
-Thanks for considering a contribution to WEBTOP.
+Thanks for considering a contribution to CLOUD TOP.
 
 ## Project principles
 
-- Keep webtop.sh as the canonical single-file installer unless a change is agreed first.
+- Keep cloudtop.sh as the canonical single-file installer unless a change is agreed first.
 - Keep the installer Bash-based; do not add Python, Paramiko, or sshpass as runtime requirements.
 - Do not claim a feature works unless its behavior has been implemented and tested.
 - Preserve existing user configuration when replacing or updating a container.
@@ -16,10 +16,10 @@ Thanks for considering a contribution to WEBTOP.
 Run the following checks:
 
 ~~~
-bash -n webtop.sh
-shellcheck -x -S error webtop.sh
-bash webtop.sh --version
-bash webtop.sh --help
+bash -n cloudtop.sh
+shellcheck -x -S error cloudtop.sh
+bash cloudtop.sh --version
+bash cloudtop.sh --help
 ~~~
 
 Describe the tests actually performed. Clearly distinguish syntax and CLI checks from a live Docker or Podman deployment.
