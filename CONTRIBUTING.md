@@ -1,15 +1,15 @@
-# Katkıda bulunma
+# Contributing
 
-Katkıların için teşekkürler.
+Thank you for your interest in contributing.
 
-- bulutos.sh tek dosyalı ana kurulum betiği olarak korunmalıdır.
-- Python, Paramiko veya sshpass çalışma zamanı gereksinimi eklenmemelidir.
-- Test edilmemiş özellikler çalışıyor gibi tanıtılmamalıdır.
-- Kullanıcı verileri güncelleme sırasında korunmalıdır.
-- Yerel kurulum varsayılan olarak loopback adresinde kalmalıdır.
-- Parola, SSH anahtarı, token, yedek veya sunucu verileri gönderilmemelidir.
+- Keep `bulutos.sh` as the single-file main installation script.
+- Do not add Python, Paramiko, or sshpass as runtime requirements.
+- Do not present untested features as working.
+- Preserve user data during updates.
+- Local installation must remain bound to the loopback address by default.
+- Do not submit passwords, SSH keys, tokens, backups, or server data.
 
-Kontroller:
+Checks:
 ```bash
 bash -n bulutos.sh
 shellcheck -x -S error bulutos.sh
@@ -17,4 +17,4 @@ bash bulutos.sh --version
 bash bulutos.sh --help
 ```
 
-Gerçek Docker/Podman testini sözdizimi kontrolünden ayrı belirt. Davranış değişikliklerinde README.md, INSTALLING.md, SECURITY.md ve CHANGELOG.md dosyalarını güncelle.
+Report real Docker/Podman testing separately from syntax checks. Update README.md, INSTALLING.md, SECURITY.md, and CHANGELOG.md when behavior changes.
