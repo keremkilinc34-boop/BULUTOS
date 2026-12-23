@@ -338,7 +338,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -982,7 +982,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
@@ -1599,7 +1599,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -2243,7 +2243,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
@@ -2860,7 +2860,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -3504,7 +3504,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
@@ -4121,7 +4121,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -4765,7 +4765,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
@@ -5382,7 +5382,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -6026,7 +6026,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
@@ -6643,7 +6643,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -7287,7 +7287,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
@@ -7904,7 +7904,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -8548,7 +8548,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
@@ -9165,7 +9165,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -9809,7 +9809,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
@@ -10426,7 +10426,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -11070,7 +11070,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
@@ -11687,7 +11687,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -12331,7 +12331,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
@@ -12947,7 +12947,7 @@ choose_bulutos_image() {
       esac
       ;;
   esac
-  IMAGE="___UPSTREAM_bulutos_IMAGE___:${DISTRO}-${DESKTOP}"
+  IMAGE="lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP}"
 
   menu_select 'Choose shared memory size (desktop browser stability):' \
     'Balanced - 1 GB (recommended)' 'Performance - 2 GB' 'Low memory - 768 MB' || return 1
@@ -13591,7 +13591,7 @@ root_load_config() {
     *) PROFILE_LABEL='Classic Linux desktop' ;;
   esac
   [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || root_fail 'Invalid engine in configuration.'
-  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/bulutos:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
+  [[ "$IMAGE" =~ ^lscr\.io/linuxserver/webtop:[a-z0-9-]+$ ]] || root_fail 'Invalid official LinuxServer desktop image tag.'
   valid_port "$BULUTOS_PORT" || root_fail 'Invalid Bulut OS port.'
   [[ "$BIND_ADDRESS" == 127.0.0.1 || "$BIND_ADDRESS" == 0.0.0.0 ]] || root_fail 'Invalid bind address.'
 }
