@@ -3,7 +3,7 @@
 
 <img src="cloud-top-logo.svg" width="100%" alt="Cloud Top logo">
 
-<img src="images/banner.png" width="100%" alt="CLOUD TOP Banner">
+
 
 # Cloud Top
 
