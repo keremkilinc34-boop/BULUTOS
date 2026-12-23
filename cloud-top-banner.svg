@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1183" height="289" viewBox="0 0 1183 289">
+<rect width="1183" height="289" fill="#242627"/>
+<g fill="#0787f5">
+<path d="M22 36h24V9h72v27H46v135H22z M46 171h72v27H46z M118 36h24v27h-24z M118 144h24v27h-24z"/>
+<path d="M166 9h24v162h96v27H166z"/>
+</g>
+<g fill="#5ca8f5">
+<path d="M334 9h72v27h-72z M310 36h24v135h-24z M406 36h24v135h-24z M334 171h72v27h-72z"/>
+<path d="M454 9h24v162h72V9h24v189h-24v-27h-72v27h-24z"/>
+</g>
+<g fill="#a8d5fa">
+<path d="M598 9h96v27h-72v135h72v27h-96z M694 36h24v135h-24z"/>
+<path d="M742 9h120v27h-48v162h-24V36h-48z"/>
+</g>
+<g fill="#fff">
+<path d="M910 9h72v27h-72z M886 36h24v135h-24z M982 36h24v135h-24z M910 171h72v27h-72z"/>
+<path d="M1030 9h96v27h-72v54h72v27h-96z M1126 36h24v54h-24z M1030 117h24v81h-24z"/>
+</g>
+<text x="591" y="247" text-anchor="middle" fill="#fff" font-family="monospace" font-size="21" font-weight="bold">DESKTOP &amp; VIRTUAL MACHINE CENTER</text>
+<text x="591" y="273" text-anchor="middle" fill="#68aef7" font-family="monospace" font-size="19">LINUX DESKTOP  •  WINDOWS VM  •  UBUNTU GNOME</text>
+</svg>
